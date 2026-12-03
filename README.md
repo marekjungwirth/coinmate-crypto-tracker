@@ -1,65 +1,110 @@
 # 💰 Crypto Tracker (Electron)
 
-A lightweight desktop application built with Electron for tracking Bitcoin exchange rates and Coinmate balances in real-time. The app features a dynamic privacy mode, portfolio trend analysis, and supports hardware wallet integration (Trezor).
+**[Česky](#česky) | [English](#english)**
 
-## ✨ Key Features
+---
 
-* **Secure Storage:** API keys are stored locally in the OS-secure storage (Electron Store), never in the source code.
-* **Privacy Mode:** Blurs sensitive balance information until hovered over—perfect for working in public spaces.
-* **Portfolio Trend:** Visualizes percentage changes in your portfolio value over selected timeframes (24h, 7d, 30d, 1y).
-* **Hardware Wallet Support:** Manually track cold storage funds (Trezor) alongside your exchange balance.
-* **Customizable:** Choose your primary currency (CZK/EUR/USD) and preferred units (BTC/Sats).
-* **Dark/Light Mode:** Automatically syncs with your macOS system theme.
+# Česky
 
-## 🛠️ Development
+Lehká desktopová aplikace v Electronu pro sledování kurzu Bitcoinu a zůstatků na burze Coinmate v reálném čase. Umí režim soukromí, ukazuje vývoj hodnoty portfolia a započítá i úspory na hardwarové peněžence (Trezor).
 
-### Prerequisites
+## ✨ Hlavní funkce
 
-* Node.js (v18+)
-* NPM (or Yarn)
+* **Klíče mimo kód:** API klíče se ukládají lokálně v počítači (Electron Store), nikdy ne do zdrojového kódu.
+* **Režim soukromí:** rozmaže zůstatky, dokud na ně nenajedete myší. Ideální do kavárny nebo vlaku.
+* **Vývoj portfolia:** procentuální změna hodnoty za zvolené období (24 h, 7 d, 30 d, 1 rok).
+* **Hardwarová peněženka:** ručně zadané úspory v cold storage (Trezor) se sčítají se zůstatkem na burze.
+* **Nastavitelnost:** hlavní měna (CZK / EUR / USD) a jednotky (BTC / sats).
+* **Tmavý / světlý režim:** automaticky podle systému macOS.
 
-### Getting Started
+## 🛠️ Vývoj
 
-1.  **Install dependencies:**
+Potřebujete Node.js (v18+) a npm.
 
-    ```bash
-    npm install
-    ```
+```bash
+npm install     # instalace závislostí
+npm start       # spuštění ve vývojovém režimu
+```
 
-2.  **Run in development mode:**
-
-    ```bash
-    npm start
-    ```
-
-## 📦 Building the App (macOS)
-
-To create a standalone `.dmg` installer that you can distribute:
+## 📦 Sestavení aplikace (macOS)
 
 ```bash
 npm run build
 ```
 
-The installer will be generated in the `dist/` folder.
+Instalační `.dmg` se vytvoří ve složce `dist/`.
 
-### ⚠️ Note regarding macOS Gatekeeper
+### ⚠️ macOS Gatekeeper
 
-Since this is an open-source project and not signed with a paid Apple Developer ID, macOS may block the app from opening ("Unidentified Developer").
+Aplikace není podepsaná placeným Apple Developer ID, takže ji macOS při prvním spuštění může zablokovat („neidentifikovaný vývojář“). Řešení:
 
-**To open the app for the first time:**
-1.  **Right-click** (or Control-click) the generated app icon.
-2.  Select **Open** from the context menu.
-3.  Click **Open** in the dialog box to confirm.
+1. Klikněte na ikonu aplikace **pravým tlačítkem** (nebo s klávesou Control).
+2. Zvolte **Otevřít**.
+3. V dialogu potvrďte **Otevřít**.
+
+## ⚙️ Nastavení
+
+Pro načtení zůstatků potřebujete API klíče z Coinmate (doporučujeme **jen oprávnění pro čtení**):
+
+1. Klikněte na ikonu **Nastavení (⚙️)** vpravo nahoře.
+2. Otevřete sekci **Coinmate API**.
+3. Zadejte **Client ID**, **Public Key** a **Private Key**.
+
+> **Bezpečnost:** Klíče se ukládají jako nešifrovaný soubor `config.json` ve složce aplikace v *Application Support* vašeho uživatele. Proto používejte klíč jen pro čtení, bez práva obchodovat a vybírat.
+
+## 💻 Licence
+
+Projekt je licencován pod licencí **ISC**.
+
+---
+
+# English
+
+A lightweight Electron desktop app for tracking the Bitcoin exchange rate and your Coinmate balances in real time. It has a privacy mode, shows the trend of your portfolio value and can include savings on a hardware wallet (Trezor).
+
+## ✨ Key features
+
+* **Keys kept out of the code:** API keys are stored locally on your machine (Electron Store), never in the source code.
+* **Privacy mode:** blurs balances until you hover over them, perfect for working in public spaces.
+* **Portfolio trend:** percentage change in portfolio value over a selected timeframe (24h, 7d, 30d, 1y).
+* **Hardware wallet support:** manually entered cold storage funds (Trezor) are added to your exchange balance.
+* **Customizable:** primary currency (CZK / EUR / USD) and units (BTC / sats).
+* **Dark / light mode:** follows your macOS system theme automatically.
+
+## 🛠️ Development
+
+You need Node.js (v18+) and npm.
+
+```bash
+npm install     # install dependencies
+npm start       # run in development mode
+```
+
+## 📦 Building the app (macOS)
+
+```bash
+npm run build
+```
+
+The `.dmg` installer is generated in the `dist/` folder.
+
+### ⚠️ macOS Gatekeeper
+
+The app is not signed with a paid Apple Developer ID, so macOS may block it on first launch ("unidentified developer"). To open it:
+
+1. **Right-click** (or Control-click) the app icon.
+2. Select **Open**.
+3. Confirm with **Open** in the dialog.
 
 ## ⚙️ Configuration
 
-To fetch balances, you need to provide Coinmate API keys (read-only permission recommended):
+To fetch balances you need Coinmate API keys (**read-only permission recommended**):
 
-1.  Click the **Settings (⚙️)** icon in the top-right corner.
-2.  Navigate to the **Coinmate API** section.
-3.  Enter your **Client ID**, **Public Key**, and **Private Key**.
+1. Click the **Settings (⚙️)** icon in the top-right corner.
+2. Open the **Coinmate API** section.
+3. Enter your **Client ID**, **Public Key** and **Private Key**.
 
-> **Security Note:** Keys are stored locally in your user's *Application Support* folder.
+> **Security note:** Keys are stored in an unencrypted `config.json` file in the app's folder under your user's *Application Support*. That is why you should use a read-only key without trading or withdrawal rights.
 
 ## 💻 License
 
