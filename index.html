@@ -272,7 +272,7 @@
         });
 
         async function updateData() {
-            if (!currentSettings.apiClientId || !currentSettings.apiPrivateKey) {
+            if (!currentSettings.apiClientId || !currentSettings.hasPrivateKey) {
                 showError('Nejsou zadány API klíče. Otevři nastavení ⚙️.');
                 return;
             }
@@ -458,7 +458,9 @@
             dom.inputs.trezorValue.value = currentSettings.trezorValue;
             dom.inputs.clientId.value = currentSettings.apiClientId || '';
             dom.inputs.pubKey.value = currentSettings.apiPublicKey || '';
-            dom.inputs.privKey.value = currentSettings.apiPrivateKey || '';
+            // Klíč se do okna neposílá; prázdné pole při uložení = ponechat uložený klíč
+            dom.inputs.privKey.value = '';
+            dom.inputs.privKey.placeholder = currentSettings.hasPrivateKey ? '•••••• uloženo (nechte prázdné)' : '';
 
             dom.inputs.currencies.innerHTML = '';
             SUPPORTED_COINS.forEach(coin => {
@@ -496,7 +498,12 @@
                 newSettings.selectedCurrencies[coin.symbol] = cb.checked;
             });
 
-            await window.electronAPI.saveSettings(newSettings);
+            const saveRes = await window.electronAPI.saveSettings(newSettings);
+            if (!saveRes || !saveRes.success) {
+                alert('Uložení se nepovedlo: ' + ((saveRes && saveRes.error) || 'neznámá chyba'));
+                return;
+            }
+            dom.inputs.privKey.value = '';
             currentSettings = await window.electronAPI.getSettings();
             dom.modal.classList.add('hidden');
             

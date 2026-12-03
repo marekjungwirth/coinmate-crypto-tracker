@@ -10,7 +10,7 @@ Lehká desktopová aplikace v Electronu pro sledování kurzu Bitcoinu a zůstat
 
 ## ✨ Hlavní funkce
 
-* **Klíče mimo kód:** API klíče se ukládají lokálně v počítači (Electron Store), nikdy ne do zdrojového kódu.
+* **Šifrované klíče:** soukromý API klíč se ukládá zašifrovaný pomocí Klíčenky macOS (Electron `safeStorage`), nikdy ne do zdrojového kódu.
 * **Režim soukromí:** rozmaže zůstatky, dokud na ně nenajedete myší. Ideální do kavárny nebo vlaku.
 * **Vývoj portfolia:** procentuální změna hodnoty za zvolené období (24 h, 7 d, 30 d, 1 rok).
 * **Hardwarová peněženka:** ručně zadané úspory v cold storage (Trezor) se sčítají se zůstatkem na burze.
@@ -50,7 +50,7 @@ Pro načtení zůstatků potřebujete API klíče z Coinmate (doporučujeme **je
 2. Otevřete sekci **Coinmate API**.
 3. Zadejte **Client ID**, **Public Key** a **Private Key**.
 
-> **Bezpečnost:** Klíče se ukládají jako nešifrovaný soubor `config.json` ve složce aplikace v *Application Support* vašeho uživatele. Proto používejte klíč jen pro čtení, bez práva obchodovat a vybírat.
+> **Bezpečnost:** Soukromý klíč se ukládá **zašifrovaný** přes Klíčenku macOS (Electron `safeStorage`) do `config.json` ve složce aplikace v *Application Support*. Po uložení se už nezobrazuje: pole zůstane prázdné, a když ho necháte prázdné, uložený klíč se nezmění. Starší verze ukládaly klíč nešifrovaně, nová verze ho při prvním spuštění sama zašifruje. I tak používejte klíč jen pro čtení, bez práva obchodovat a vybírat.
 
 ## 💻 Licence
 
@@ -64,7 +64,7 @@ A lightweight Electron desktop app for tracking the Bitcoin exchange rate and yo
 
 ## ✨ Key features
 
-* **Keys kept out of the code:** API keys are stored locally on your machine (Electron Store), never in the source code.
+* **Encrypted keys:** the private API key is stored encrypted with the macOS Keychain (Electron `safeStorage`), never in the source code.
 * **Privacy mode:** blurs balances until you hover over them, perfect for working in public spaces.
 * **Portfolio trend:** percentage change in portfolio value over a selected timeframe (24h, 7d, 30d, 1y).
 * **Hardware wallet support:** manually entered cold storage funds (Trezor) are added to your exchange balance.
@@ -104,7 +104,7 @@ To fetch balances you need Coinmate API keys (**read-only permission recommended
 2. Open the **Coinmate API** section.
 3. Enter your **Client ID**, **Public Key** and **Private Key**.
 
-> **Security note:** Keys are stored in an unencrypted `config.json` file in the app's folder under your user's *Application Support*. That is why you should use a read-only key without trading or withdrawal rights.
+> **Security note:** The private key is stored **encrypted** with the macOS Keychain (Electron `safeStorage`) in `config.json` in the app's folder under *Application Support*. Once saved it is never shown again: the field stays empty, and leaving it empty keeps the stored key. Older versions stored the key unencrypted; the new version encrypts it automatically on first launch. Still, use a read-only key without trading or withdrawal rights.
 
 ## 💻 License
 
